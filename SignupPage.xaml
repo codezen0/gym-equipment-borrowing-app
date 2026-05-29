@@ -1,0 +1,51 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GymEquipmentBorrowingApp.SignupPage"
+             BackgroundColor="#f0f2f5"
+             Padding="30">
+
+    <VerticalStackLayout Spacing="15"
+                         VerticalOptions="Center">
+        <Label Text="Sign Up"
+               FontSize="32"
+               FontAttributes="Bold"
+               TextColor="#333"
+               HorizontalOptions="Center"/>
+
+        <Frame BackgroundColor="White"
+               CornerRadius="12"
+               Padding="10"
+               HasShadow="True">
+            <Entry x:Name="UsernameEntry"
+                   Placeholder="Username"
+                   BackgroundColor="Transparent"
+                   PlaceholderColor="#999"
+                   TextColor="#000"/>
+        </Frame>
+
+        <Frame BackgroundColor="White"
+               CornerRadius="12"
+               Padding="10"
+               HasShadow="True">
+            <Entry x:Name="PasswordEntry"
+                   Placeholder="Password"
+                   BackgroundColor="Transparent"
+                   IsPassword="True"
+                   PlaceholderColor="#999"
+                   TextColor="#000"/>
+        </Frame>
+
+        <Button Text="Sign Up"
+                Clicked="OnSignupClicked"
+                BackgroundColor="#28A745"
+                TextColor="White"
+                CornerRadius="8"
+                FontAttributes="Bold"/>
+
+        <Button Text="Back to Login"
+                Clicked="OnBackClicked"
+                BackgroundColor="Transparent"
+                TextColor="#007AFF"
+                FontAttributes="Bold"/>
+    </VerticalStackLayout>
+</ContentPage>

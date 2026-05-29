@@ -1,0 +1,209 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GymEquipmentBorrowingApp.DashboardPage"
+             BackgroundColor="#f0f2f5"
+             Padding="0"
+             Appearing="OnPageAppearing">
+
+    <Grid>
+
+        <!-- Logout Button in the top-right corner -->
+        <Button Text="Logout"
+                Clicked="OnLogoutClicked"
+                BackgroundColor="Red"
+                TextColor="White"
+                HorizontalOptions="End"
+                VerticalOptions="Start"
+                Margin="10"
+                WidthRequest="80"
+                HeightRequest="40"
+                CornerRadius="10"
+                ZIndex="2"/>
+
+        <!-- Scrollable Main Content -->
+        <ScrollView Margin="0,60,0,0">
+            <VerticalStackLayout Spacing="25"
+                                 Padding="20">
+
+                <!-- Navigation Header -->
+                <Frame BackgroundColor="#007AFF"
+                       CornerRadius="10"
+                       Padding="15">
+                    <Label Text="Dashboard"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="Black"
+                           HorizontalOptions="Center"/>
+                </Frame>
+
+                <!-- Welcome Message -->
+                <Label Text="Welcome, Admin"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="#1E293B"
+                       HorizontalOptions="Center"/>
+
+                <!-- Action Buttons -->
+                <Grid ColumnDefinitions="*,*,*"
+                      ColumnSpacing="15"
+                      RowSpacing="15">
+
+                    <!-- Borrow -->
+                    <Frame BackgroundColor="#1D63D3"
+                           CornerRadius="15"
+                           HasShadow="True"
+                           HeightRequest="80">
+                        <Button BackgroundColor="Transparent"
+                                Clicked="OnBorrowClicked"
+                                CornerRadius="15"
+                                HorizontalOptions="Fill"
+                                VerticalOptions="Center">
+                            <Button.ImageSource>
+                                <FileImageSource File="borrow.png" />
+                            </Button.ImageSource>
+                        </Button>
+                    </Frame>
+
+                    <!-- Return -->
+                    <Frame Grid.Column="1"
+                           BackgroundColor="#22C55E"
+                           CornerRadius="15"
+                           HasShadow="True"
+                           HeightRequest="80">
+                        <Button BackgroundColor="Transparent"
+                                Clicked="OnReturnEquipmentClicked"
+                                CornerRadius="15"
+                                HorizontalOptions="Fill"
+                                VerticalOptions="Center">
+                            <Button.ImageSource>
+                                <FileImageSource File="return_new.png" />
+                            </Button.ImageSource>
+                        </Button>
+                    </Frame>
+
+                    <!-- History -->
+                    <Frame Grid.Column="2"
+                           BackgroundColor="#FF9800"
+                           CornerRadius="15"
+                           HasShadow="True"
+                           HeightRequest="80">
+                        <Button BackgroundColor="Transparent"
+                                Clicked="OnHistoryClicked"
+                                CornerRadius="15"
+                                HorizontalOptions="Fill"
+                                VerticalOptions="Center">
+                            <Button.ImageSource>
+                                <FileImageSource File="history.png" />
+                            </Button.ImageSource>
+                        </Button>
+                    </Frame>
+                </Grid>
+
+                <!-- Available Equipment Section -->
+                <Label Text="Available Equipment"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="#333"
+                       HorizontalOptions="Center"/>
+
+                <!-- Scrollable Equipment Cards -->
+                <ScrollView Orientation="Horizontal">
+                    <HorizontalStackLayout Spacing="15"
+                                           x:Name="EquipmentStack">
+
+                        <!-- Equipment Card 1 -->
+                        <Frame x:Name="Card1"
+                               BackgroundColor="White"
+                               BorderColor="#ccc"
+                               CornerRadius="12"
+                               Padding="10"
+                               HasShadow="True"
+                               WidthRequest="140"
+                               MinimumWidthRequest="120">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCardTapped"/>
+                            </Frame.GestureRecognizers>
+                            <VerticalStackLayout>
+                                <Image Source="treadmill.png"
+                                       HeightRequest="60"
+                                       WidthRequest="100"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="Treadmill"
+                                       HorizontalOptions="Center"
+                                       TextColor="#333"/>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <!-- Equipment Card 2 -->
+                        <Frame x:Name="Card2"
+                               BackgroundColor="White"
+                               BorderColor="#ccc"
+                               CornerRadius="12"
+                               Padding="10"
+                               HasShadow="True"
+                               WidthRequest="140"
+                               MinimumWidthRequest="120">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCardTapped"/>
+                            </Frame.GestureRecognizers>
+                            <VerticalStackLayout>
+                                <Image Source="dumbell.jpg"
+                                       HeightRequest="60"
+                                       WidthRequest="100"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="Dumbbells"
+                                       HorizontalOptions="Center"
+                                       TextColor="#333"/>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <!-- More cards can be added dynamically -->
+                        <Frame x:Name="Card3"
+                               BackgroundColor="White"
+                               BorderColor="#ccc"
+                               CornerRadius="12"
+                               Padding="10"
+                               HasShadow="True"
+                               WidthRequest="140"
+                               MinimumWidthRequest="120">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCardTapped"/>
+                            </Frame.GestureRecognizers>
+                            <VerticalStackLayout>
+                                <Image Source="kettlebell.jpg"
+                                       HeightRequest="60"
+                                       WidthRequest="100"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="Kettlebells"
+                                       HorizontalOptions="Center"
+                                       TextColor="#333"/>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <Frame x:Name="Card4"
+                               BackgroundColor="White"
+                               BorderColor="#ccc"
+                               CornerRadius="12"
+                               Padding="10"
+                               HasShadow="True"
+                               WidthRequest="140"
+                               MinimumWidthRequest="120">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCardTapped"/>
+                            </Frame.GestureRecognizers>
+                            <VerticalStackLayout>
+                                <Image Source="barbell.png"
+                                       HeightRequest="60"
+                                       WidthRequest="100"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="Barbells"
+                                       HorizontalOptions="Center"
+                                       TextColor="#333"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </HorizontalStackLayout>
+                </ScrollView>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

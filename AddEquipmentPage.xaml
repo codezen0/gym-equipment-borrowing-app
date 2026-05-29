@@ -1,0 +1,53 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GymEquipmentBorrowingApp.AddEquipmentPage"
+             Title="Add Equipment"
+             BackgroundColor="#f0f2f5"
+             Padding="20">
+
+    <VerticalStackLayout Spacing="15">
+        <Label Text="Add New Equipment"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="#1E293B"/>
+
+        <Entry x:Name="NameEntry"
+               Placeholder="Equipment Name"
+               FontSize="18"
+               TextColor="Black"/>
+
+        <!-- Button to select an image -->
+        <Button Text="Select Image"
+                BackgroundColor="#007AFF"
+                TextColor="White"
+                FontSize="18"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                HorizontalOptions="Center"
+                Clicked="OnSelectImageClicked"/>
+
+        <!-- Display the selected image -->
+        <Image x:Name="SelectedImage"
+               HeightRequest="150"
+               WidthRequest="150"
+               Aspect="AspectFit"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"/>
+
+        <Entry x:Name="QuantityEntry"
+               Placeholder="Quantity"
+               Keyboard="Numeric"
+               FontSize="18"
+               TextColor="Black"/>
+
+        <Button Text="Add Equipment"
+                BackgroundColor="#22C55E"
+                TextColor="White"
+                FontSize="18"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                HorizontalOptions="Center"
+                Clicked="OnAddEquipmentButtonClicked"/>
+    </VerticalStackLayout>
+</ContentPage>

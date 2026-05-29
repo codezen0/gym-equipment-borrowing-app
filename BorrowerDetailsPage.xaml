@@ -1,0 +1,51 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GymEquipmentBorrowingApp.BorrowerDetailsPage"
+             BackgroundColor="#f0f2f5"
+             Padding="20">
+
+    <VerticalStackLayout Spacing="20">
+
+        <Label Text="Enter Your Details"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="#000"/>
+
+        <!-- Entry Fields for Borrower Details -->
+        <Entry Placeholder="Name" x:Name="NameEntry"  PlaceholderColor="black" TextColor="black" BackgroundColor="Transparent"/>
+        <Entry Placeholder="Student ID" x:Name="StudentIdEntry"  PlaceholderColor="black" TextColor="black" BackgroundColor="Transparent" />
+        <Entry Placeholder="Email" x:Name="EmailEntry"  PlaceholderColor="black" TextColor="black" BackgroundColor="Transparent" />
+        <Entry Placeholder="Major" x:Name="MajorEntry"  PlaceholderColor="black" TextColor="black" BackgroundColor="Transparent" />
+
+        <Label Text="Quantity for Each Equipment"
+               FontSize="20"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="#000"/>
+
+        <!-- List selected equipment with quantity input -->
+        <CollectionView x:Name="SelectedEquipmentCollectionView"
+                        ItemsSource="{Binding SelectedEquipments}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" BackgroundColor="White" Margin="0,5">
+                        <HorizontalStackLayout Spacing="15">
+                            <Label Text="{Binding Name}" VerticalOptions="Center" FontSize="18" TextColor="#000"/>
+                            <Entry Placeholder="Quantity" Keyboard="Numeric" Text="{Binding Quantity}" TextColor="#000"/>
+                        </HorizontalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Confirm Borrow"
+                BackgroundColor="#1D63D3"
+                TextColor="White"
+                FontAttributes="Bold"
+                FontSize="18"
+                CornerRadius="10"
+                Clicked="OnConfirmBorrowClicked"/>
+
+    </VerticalStackLayout>
+</ContentPage>

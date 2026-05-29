@@ -1,0 +1,86 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GymEquipmentBorrowingApp.LoginPage"
+             BackgroundColor="#f0f2f5"
+             Padding="30">
+
+    <!-- Main Layout: Centering everything vertically -->
+    <VerticalStackLayout Spacing="15"
+                         VerticalOptions="CenterAndExpand">
+
+        <!-- Logo Section -->
+        <StackLayout HorizontalOptions="Center"
+                     VerticalOptions="Start">
+            <Frame BorderColor="#007AFF"
+                   BackgroundColor="Transparent"
+                   WidthRequest="120"
+                   HeightRequest="120"
+                   CornerRadius="60"
+                   Padding="0">
+                <Image Source="equipborrow_logo.webp"
+                       WidthRequest="120"
+                       HeightRequest="120"
+                       HorizontalOptions="Center"/>
+            </Frame>
+        </StackLayout>
+
+
+
+        <!-- App Title -->
+        <Label Text="EquipBorrow App"
+               FontSize="32"
+               FontAttributes="Bold"
+               TextColor="#333"
+               HorizontalOptions="Center"
+               VerticalOptions="Start"/>
+
+        <!-- Login Title -->
+        <Label Text="Login"
+               FontSize="24"
+               FontAttributes="Bold"
+               TextColor="#333"
+               HorizontalOptions="Center"
+               VerticalOptions="Start"/>
+
+        <!-- Username Entry -->
+        <Frame BackgroundColor="White"
+               CornerRadius="12"
+               Padding="10"
+               HasShadow="True">
+            <Entry x:Name="UsernameEntry"
+                   BackgroundColor="Transparent"
+                   Placeholder="Username"
+                   PlaceholderColor="#999"
+                   TextColor="#000"/>
+        </Frame>
+
+        <!-- Password Entry -->
+        <Frame BackgroundColor="White"
+               CornerRadius="12"
+               Padding="10"
+               HasShadow="True">
+            <Entry x:Name="PasswordEntry"
+                   Placeholder="Password"
+                   BackgroundColor="Transparent"
+                   IsPassword="True"
+                   PlaceholderColor="#999"
+                   TextColor="#000"/>
+        </Frame>
+
+        <!-- Login Button -->
+        <Button Text="Login"
+                Clicked="OnLoginClicked"
+                BackgroundColor="#007AFF"
+                TextColor="White"
+                CornerRadius="8"
+                FontAttributes="Bold"/>
+
+        <!-- Sign Up Button -->
+        <Button Text="Don't have an account? Sign up"
+                Clicked="OnGoToSignupClicked"
+                BackgroundColor="Transparent"
+                TextColor="#007AFF"
+                FontAttributes="Bold"/>
+    </VerticalStackLayout>
+
+</ContentPage>
